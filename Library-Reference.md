@@ -4,9 +4,9 @@ This document provides a comprehensive reference for the PyPositron library.
 
 ## Core Functions
 
-### `openUI(html_path, functions=None, width=900, height=700, title="Python UI")`
+### `openUI(html_path, functions=None, width=900, height=700, title="Python UI", autostart=True)`
 
-Creates and displays a PyPositron application window.
+Creates and displays a PyPositron application window. By default, automatically starts the application event loop and blocks until application is closed.
 
 **Parameters:**
 - `html_path` (str): Path to the HTML file for the UI
@@ -14,6 +14,7 @@ Creates and displays a PyPositron application window.
 - `width` (int, optional): Window width in pixels (default: 900)
 - `height` (int, optional): Window height in pixels (default: 700)
 - `title` (str, optional): Window title (default: "Python UI")
+- `autostart` (bool, optional): Whether to automatically start the event loop (default: True)
 
 **Returns:**
 - `Window`: PyWebView window object
@@ -22,28 +23,36 @@ Creates and displays a PyPositron application window.
 ```python
 import py_positron as main
 
-# Basic usage
-window = main.openUI("views/index.html")
+# Basic usage - automatically starts the application
+main.openUI("views/index.html")
 
 # With custom dimensions and title
-window = main.openUI("views/index.html", None, 1200, 800, "My App")
+main.openUI("views/index.html", None, 1200, 800, "My App")
 
 # With exposed functions
 def my_function():
     return "Hello from Python!"
 
-window = main.openUI("views/index.html", [my_function])
+main.openUI("views/index.html", [my_function])
+
+# Manual control - disable autostart, this is optional
+window = main.openUI("views/index.html", autostart=False)
+# Do some setup...
+main.start()  # Manually start when ready
 ```
 
 ### `start()`
 
 Starts the PyPositron application event loop. This function blocks until the application is closed.
 
+**Note:** When using `openUI()` with `autostart=True` (default), calling `start()` is not necessary.
+
 **Example:**
 ```python
 import py_positron as main
 
-main.openUI("views/index.html")
+# Manual start (when autostart=False)
+window = main.openUI("views/index.html", autostart=False)
 main.start()  # Application runs until window is closed
 print("Application closed")
 ```
