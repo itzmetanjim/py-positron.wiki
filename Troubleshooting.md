@@ -161,6 +161,7 @@ This guide helps you solve common issues when working with PyPositron.
    import os
    html_path = os.path.join(os.path.dirname(__file__), "views", "index.html")
    main.openUI(html_path)
+   # App starts automatically
    ```
 
 ### Window Doesn't Open
@@ -264,7 +265,8 @@ This guide helps you solve common issues when working with PyPositron.
 1. **Optimize imports:**
    ```python
    # Import only what you need
-   from py_positron import openUI, start
+   from py_positron import openUI
+   # Note: start() is called automatically by openUI()
    ```
 
 2. **Move heavy operations to background:**
@@ -372,7 +374,7 @@ logging.basicConfig(level=logging.DEBUG)
 
 import py_positron as main
 main.openUI("views/index.html")
-main.start()
+# App starts automatically
 ```
 
 ### Console Logging
