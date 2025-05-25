@@ -7,7 +7,7 @@ Welcome to the PyPositron documentation! This guide will help you get started wi
 - [Getting Started](getting-started.md)
 - [Installation](installation.md)
 - [CLI Reference](cli-reference.md)
-- [API Reference](api-reference.md)
+- [Library Reference](api-reference.md)
 - [Project Structure](project-structure.md)
 - [Examples](examples.md)
 - [Troubleshooting](troubleshooting.md)
@@ -30,11 +30,9 @@ PyPositron is a Python framework that allows you to build cross-platform desktop
 ```python
 import py_positron as main
 
-# Open a window with your HTML file
+# Open a window with your HTML file - automatically starts the app
 main.openUI("views/index.html", None, 900, 700, "My App")
 
-# Start the application
-main.start()
 ```
 
 ## Support
