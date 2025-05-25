@@ -13,7 +13,7 @@ The simplest PyPositron application.
 import py_positron as main
 
 main.openUI("views/index.html", None, 600, 400, "Hello World")
-main.start()
+# App starts automatically - no need for main.start()
 ```
 
 **views/index.html:**
@@ -281,7 +281,7 @@ def get_parent_directory(path):
     return os.path.dirname(path)
 
 main.openUI("views/index.html", [get_directory_contents, get_parent_directory], 800, 600, "File Explorer")
-main.start()
+# App starts automatically
 ```
 
 **views/index.html:**
@@ -484,7 +484,7 @@ def get_forecast(city):
         return {"error": str(e)}
 
 main.openUI("views/index.html", [get_weather, get_forecast], 900, 700, "Weather App")
-main.start()
+# App starts automatically
 ```
 
 ### Database Application
@@ -571,7 +571,7 @@ def update_note(note_id, title, content):
 init_db()
 
 main.openUI("views/index.html", [save_note, get_all_notes, delete_note, update_note], 1000, 700, "Notes App")
-main.start()
+# App starts automatically
 ```
 
 ## Tips for Building PyPositron Apps
