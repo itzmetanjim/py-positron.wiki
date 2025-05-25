@@ -13,7 +13,6 @@ The simplest PyPositron application.
 import py_positron as main
 
 main.openUI("views/index.html", None, 600, 400, "Hello World")
-# App starts automatically - no need for main.start()
 ```
 
 **views/index.html:**
@@ -573,6 +572,451 @@ init_db()
 main.openUI("views/index.html", [save_note, get_all_notes, delete_note, update_note], 1000, 700, "Notes App")
 # App starts automatically
 ```
+
+### Real-Time Data Monitor with Background Processing
+
+A system monitor app that runs background tasks while the UI remains responsive.
+
+**main_app.py:**
+```python
+import py_positron as main
+import threading
+import time
+import psutil
+import queue
+import json
+from datetime import datetime
+
+# Global queue for thread-safe communication
+data_queue = queue.Queue()
+stop_event = threading.Event()
+
+def get_system_stats():
+    """Get current system statistics"""
+    try:
+        stats = {
+            'timestamp': datetime.now().strftime('%H:%M:%S'),
+            'cpu_percent': psutil.cpu_percent(interval=1),
+            'memory_percent': psutil.virtual_memory().percent,
+            'disk_percent': psutil.disk_usage('/').percent,
+            'processes': len(psutil.pids()),
+            'network_sent': psutil.net_io_counters().bytes_sent,
+            'network_recv': psutil.net_io_counters().bytes_recv
+        }
+        return stats
+    except Exception as e:
+        return {'error': str(e)}
+
+def start_monitoring():
+    """Start background monitoring thread"""
+    if not hasattr(start_monitoring, 'started'):
+        start_monitoring.started = True
+        monitor_thread = threading.Thread(target=background_monitor, daemon=True)
+        monitor_thread.start()
+        return "Monitoring started"
+    return "Already monitoring"
+
+def stop_monitoring():
+    """Stop background monitoring"""
+    stop_event.set()
+    start_monitoring.started = False
+    return "Monitoring stopped"
+
+def get_latest_data():
+    """Get the latest data from the queue"""
+    try:
+        # Get all available data (most recent)
+        latest = None
+        while not data_queue.empty():
+            latest = data_queue.get_nowait()
+        return latest
+    except queue.Empty:
+        return None
+
+def background_monitor():
+    """Background thread that continuously collects system data"""
+    print("Background monitoring started...")
+    
+    while not stop_event.is_set():
+        try:
+            # Collect system stats
+            stats = get_system_stats()
+            
+            # Add to queue (keep only latest 10 items)
+            if data_queue.qsize() > 10:
+                try:
+                    data_queue.get_nowait()  # Remove oldest
+                except queue.Empty:
+                    pass
+            
+            data_queue.put(stats)
+            
+            # Simulate other background work
+            time.sleep(2)  # Update every 2 seconds
+            
+        except Exception as e:
+            print(f"Error in background monitor: {e}")
+            time.sleep(5)  # Wait longer on error
+    
+    print("Background monitoring stopped.")
+
+def run_heavy_computation():
+    """Simulate a heavy computation in the background"""
+    def compute():
+        print("Starting heavy computation...")
+        result = 0
+        for i in range(10000000):  # Simulate heavy work
+            result += i ** 2
+            if i % 1000000 == 0:
+                print(f"Progress: {i/10000000*100:.1f}%")
+        print(f"Heavy computation completed. Result: {result}")
+        return result
+    
+    # Run in background thread
+    thread = threading.Thread(target=compute, daemon=True)
+    thread.start()
+    return "Heavy computation started in background"
+
+# Expose functions to the UI
+functions = [
+    get_system_stats, 
+    start_monitoring, 
+    stop_monitoring, 
+    get_latest_data,
+    run_heavy_computation
+]
+
+# Start with autostart=False for manual control
+window = main.openUI("views/index.html", functions, 1000, 800, "System Monitor", autostart=False)
+
+# Start background monitoring immediately
+start_monitoring()
+
+# Now start the UI
+main.start()
+
+# Cleanup when app closes
+stop_monitoring()
+```
+
+**views/index.html:**
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>System Monitor</title>
+    <style>
+        py { display: none; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 20px; 
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+        .controls {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .start-btn { background: #27ae60; color: white; }
+        .stop-btn { background: #e74c3c; color: white; }
+        .compute-btn { background: #f39c12; color: white; }
+        .manual-btn { background: #3498db; color: white; }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .stat-title {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #ecf0f1;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #3498db;
+            transition: width 0.3s ease;
+        }
+        .log {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .log-entry {
+            padding: 5px 0;
+            border-bottom: 1px solid #ecf0f1;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .status {
+            text-align: center;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .status.running {
+            background: #d5f4e6;
+            color: #27ae60;
+        }
+        .status.stopped {
+            background: #fadbd8;
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🖥️ Real-Time System Monitor</h1>
+            <p>Demonstrates multithreading with background data collection</p>
+        </div>
+        
+        <div class="controls">
+            <button class="start-btn" onclick="start_monitoring()">Start Monitoring</button>
+            <button class="stop-btn" onclick="stop_monitoring()">Stop Monitoring</button>
+            <button class="compute-btn" onclick="run_computation()">Heavy Computation</button>
+            <button class="manual-btn" onclick="manual_update()">Manual Update</button>
+        </div>
+        
+        <div id="status" class="status running">🟢 Monitoring Active</div>
+        
+        <div class="stats-grid" id="stats-grid">
+            <div class="stat-card">
+                <div class="stat-title">CPU Usage</div>
+                <div class="stat-value" id="cpu-value">--%</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="cpu-progress" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-title">Memory Usage</div>
+                <div class="stat-value" id="memory-value">--%</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="memory-progress" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-title">Disk Usage</div>
+                <div class="stat-value" id="disk-value">--%</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="disk-progress" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-title">Active Processes</div>
+                <div class="stat-value" id="processes-value">--</div>
+            </div>
+        </div>
+        
+        <div class="log">
+            <h3>Activity Log</h3>
+            <div id="log-entries"></div>
+        </div>
+    </div>
+
+    <py>
+    import json
+    from datetime import datetime
+    
+    # Auto-update interval (in milliseconds)
+    update_interval = 2000
+    is_monitoring = True
+    log_entries = []
+    
+    def add_log_entry(message, type="info"):
+        timestamp = datetime.now().strftime('%H:%M:%S')
+        log_entries.append(f"[{timestamp}] {message}")
+        
+        # Keep only last 20 entries
+        if len(log_entries) > 20:
+            log_entries.pop(0)
+        
+        # Update log display
+        log_container = document.getElementById('log-entries')
+        html = ""
+        for entry in reversed(log_entries):  # Show newest first
+            html += f'<div class="log-entry">{entry}</div>'
+        log_container.innerHTML = html
+    
+    def update_stat_card(stat_name, value, is_percentage=False):
+        """Update a stat card with new value"""
+        value_elem = document.getElementById(f'{stat_name}-value')
+        progress_elem = document.getElementById(f'{stat_name}-progress')
+        
+        if is_percentage:
+            value_elem.innerText = f"{value:.1f}%"
+            if progress_elem:
+                progress_elem.style.width = f"{value}%"
+                # Color coding for progress bars
+                if value > 80:
+                    progress_elem.style.background = "#e74c3c"
+                elif value > 60:
+                    progress_elem.style.background = "#f39c12"
+                else:
+                    progress_elem.style.background = "#27ae60"
+        else:
+            value_elem.innerText = str(value)
+    
+    def update_display():
+        """Fetch and display latest system data"""
+        try:
+            # Get latest data from background thread
+            data = window.pywebview.api.get_latest_data()
+            
+            if data and 'error' not in data:
+                # Update stat cards
+                update_stat_card('cpu', data['cpu_percent'], True)
+                update_stat_card('memory', data['memory_percent'], True)
+                update_stat_card('disk', data['disk_percent'], True)
+                update_stat_card('processes', data['processes'], False)
+                
+                # Add log entry for successful update
+                add_log_entry(f"Updated: CPU {data['cpu_percent']:.1f}%, Memory {data['memory_percent']:.1f}%")
+            
+        except Exception as e:
+            add_log_entry(f"Error updating display: {e}", "error")
+    
+    def start_monitoring():
+        """Start the monitoring system"""
+        global is_monitoring
+        try:
+            result = window.pywebview.api.start_monitoring()
+            is_monitoring = True
+            
+            status_elem = document.getElementById('status')
+            status_elem.className = "status running"
+            status_elem.innerText = "🟢 Monitoring Active"
+            
+            add_log_entry("Monitoring started")
+            
+        except Exception as e:
+            add_log_entry(f"Error starting monitoring: {e}", "error")
+    
+    def stop_monitoring():
+        """Stop the monitoring system"""
+        global is_monitoring
+        try:
+            result = window.pywebview.api.stop_monitoring()
+            is_monitoring = False
+            
+            status_elem = document.getElementById('status')
+            status_elem.className = "status stopped"
+            status_elem.innerText = "🔴 Monitoring Stopped"
+            
+            add_log_entry("Monitoring stopped")
+            
+        except Exception as e:
+            add_log_entry(f"Error stopping monitoring: {e}", "error")
+    
+    def run_computation():
+        """Start heavy computation in background"""
+        try:
+            result = window.pywebview.api.run_heavy_computation()
+            add_log_entry("Started heavy computation in background")
+        except Exception as e:
+            add_log_entry(f"Error starting computation: {e}", "error")
+    
+    def manual_update():
+        """Manually trigger a stats update"""
+        try:
+            stats = window.pywebview.api.get_system_stats()
+            if 'error' not in stats:
+                update_stat_card('cpu', stats['cpu_percent'], True)
+                update_stat_card('memory', stats['memory_percent'], True)
+                update_stat_card('disk', stats['disk_percent'], True)
+                update_stat_card('processes', stats['processes'], False)
+                add_log_entry("Manual update completed")
+            else:
+                add_log_entry(f"Error in manual update: {stats['error']}", "error")
+        except Exception as e:
+            add_log_entry(f"Error in manual update: {e}", "error")
+    
+    # Auto-update loop
+    def auto_update():
+        if is_monitoring:
+            update_display()
+        
+        # Schedule next update
+        setTimeout(auto_update, update_interval)
+    
+    # Make functions global for HTML onclick
+    window.start_monitoring = start_monitoring
+    window.stop_monitoring = stop_monitoring
+    window.run_computation = run_computation
+    window.manual_update = manual_update
+    
+    # Start auto-updating
+    add_log_entry("System monitor initialized")
+    setTimeout(auto_update, 1000)  # Start after 1 second
+    </py>
+</body>
+</html>
+```
+
+**Key Features of this Multithreading Example:**
+
+1. **Background Data Collection**: Continuously monitors system stats in a separate thread
+2. **Thread-Safe Communication**: Uses `queue.Queue()` for safe data exchange between threads
+3. **Non-Blocking UI**: Heavy operations run in background without freezing the interface
+4. **Real-Time Updates**: UI automatically refreshes with latest data every 2 seconds
+5. **Manual Control**: Users can start/stop monitoring and trigger manual updates
+6. **Resource Management**: Proper cleanup with thread stopping mechanisms
+
+**Requirements:**
+```bash
+pip install psutil
+```
+
+This example demonstrates how to:
+- Run background tasks while keeping the UI responsive
+- Use thread-safe communication patterns
+- Handle real-time data updates
+- Manage thread lifecycle properly
+- Perform heavy computations without blocking the UI
 
 ## Tips for Building PyPositron Apps
 
