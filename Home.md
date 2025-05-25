@@ -4,13 +4,13 @@ Welcome to the PyPositron documentation! This guide will help you get started wi
 
 ## Table of Contents
 
-- [Getting Started](getting-started.md)
-- [Installation](installation.md)
-- [CLI Reference](cli-reference.md)
-- [Library Reference](library-reference.md)
-- [Project Structure](project-structure.md)
-- [Examples](examples.md)
-- [Troubleshooting](troubleshooting.md)
+- [Getting Started](Getting-Started)
+- [Installation](Installation)
+- [CLI Reference](cli-reference)
+- [Library Reference](library-reference)
+- [Project Structure](project-structure)
+- [Examples](examples)
+- [Troubleshooting](troubleshooting)
 
 ## What is PyPositron?
 
