@@ -1,4 +1,4 @@
-# PyPositron Documentation
+# WARNING- ALL DOCUMENTATION IS CURRENTLY AI GENERATED PLACEHOLDER SLOP
 
 Welcome to the PyPositron documentation! This guide will help you get started with building cross-platform desktop applications using HTML, CSS, and Python.
 
