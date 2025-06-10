@@ -65,6 +65,7 @@ Upgrades PyPositron in the project venv to the latest version.
 
 ### `positron build [options]`
 Builds your app into an executable or installer.
+WARNING- does not work. AT ALL.
 
 Options include:
 - `--output` (output filename)
