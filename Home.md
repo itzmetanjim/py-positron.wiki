@@ -2,47 +2,43 @@
 # THIS IS OUTDATED AS THE DOCS WAS FOR A PREVIOUS VERSION
 # DO NOT, EVER, EVER DEPEND ON THIS
 
-Welcome to the PyPositron documentation! This guide will help you get started with building cross-platform desktop applications using HTML, CSS, and Python.
+# PyPositron Documentation
 
-## Table of Contents
+Welcome to PyPositron!
 
-- [Getting Started](Getting-Started)
-- [Installation](Installation)
-- [CLI Reference](cli-reference)
-- [Library Reference](library-reference)
-- [Project Structure](project-structure)
-- [Examples](examples)
-- [Troubleshooting](troubleshooting)
+PyPositron is a framework for building desktop applications with Python and HTML. This documentation covers everything you need to create, run, and package PyPositron apps, from project structure to advanced API usage.
 
-## What is PyPositron?
+## Contents
 
-PyPositron is a Python framework that allows you to build cross-platform desktop applications using web technologies (HTML, CSS) with Python as the backend and frontend. Think of it as Electron for Python developers.
+- [Quick Start](#quick-start)
+- [Project Structure](project-structure.md)
+- [CLI Reference](cli.md)
+- [Framework API](framework-api.md)
+- [HTML Integration](html-integration.md)
+- [Virtual Environments](venv.md)
+- [Examples](examples.md)
 
-## Key Features
+---
 
-- 🚀 **Easy to use**: Simple CLI commands to create and manage projects
-- 🎨 **Web-based UI**: Build your interface using HTML and CSS
-- 🐍 **Python backend**: Use Python for all your application logic
-- 📦 **Virtual environment support**: Isolated project environments
-- 🔧 **Cross-platform**: Works on Windows, macOS, and Linux
-- ⚡ **Lightweight**: Efficient installer creation using existing browsers
+## Quick Start
 
-## Quick Example
+1. **Install PyPositron** (if not already):
+   ```bash
+   pip install py-positron
+   ```
 
-```python
-import py_positron as main
+2. **Create a new project:**
+   ```bash
+   positron create
+   ```
 
-# Open a window with your HTML file - automatically starts the app
-main.openUI("views/index.html", None, 900, 700, "My App")
+3. **Run your app:**
+   ```bash
+   positron start
+   ```
 
-```
+4. **Edit `backend/main.py` and `frontend/index.html` to build your app!**
 
-## Support
+---
 
-- 📚 [Documentation](https://github.com/itzmetanjim/py-positron/wiki)
-- 🐛 [Issues](https://github.com/itzmetanjim/py-positron/issues)
-- 💬 [Discussions](https://github.com/itzmetanjim/py-positron/discussions)
-
-## License
-
-PyPositron is licensed under the AGPL-3.0-or-later license.
+See the sidebar or links above for more in-depth documentation.
