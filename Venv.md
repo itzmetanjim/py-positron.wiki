@@ -29,3 +29,20 @@ Or use the alias:
 ```
 positron pip <library>
 ```
+---
+
+## Updating PyPositron
+
+Upgrade PyPositron in your project’s venv:
+
+```
+positron update
+```
+
+---
+
+## Troubleshooting
+
+- If you have venv issues, you can delete the venv folder and re-run `positron venv`.
+- Ensure you’re running commands from the project root (where `config.json` is).
+- On Mac, see the [manual venv creation guide](https://github.com/itzmetanjim/py-positron/wiki/Manually-creating-a-venv).
