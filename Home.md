@@ -1,25 +1,26 @@
-# PyPositron Wiki Home
+# PyPositron Wiki
 
-Welcome to the official PyPositron documentation! PyPositron is a lightweight, cross-platform desktop app framework that lets you build native applications with HTML/CSS/JavaScript front-ends and Python back-ends, powered by [pywebview](https://github.com/r0x0r/pywebview).
+Welcome to the official PyPositron Wiki! This documentation provides comprehensive guides and references for developing desktop applications with PyPositron.
 
----
+PyPositron is a powerful framework that allows you to build cross-platform desktop applications using Python for the backend logic and standard web technologies (HTML, CSS, JavaScript) for the user interface. It leverages `pywebview` to embed a web browser engine, giving you the flexibility and rich styling capabilities of web development combined with the robust scripting power of Python.
 
 ## Table of Contents
 
-1. **[Getting Started](Getting-Started.md)**  
-2. **[Quick Start](Quick-Start.md)**  
-3. **[Building Your First App](Building-Your-First-App.md)**  
-4. **[CLI Reference](CLI-Reference.md)**  
-5. **[API Reference](API-Reference.md)**  
-6. **[Project Structure](Project-Structure.md)**  
-7. **[Platform Support](Platform-Support.md)**  
-8. **[Contributing](Contributing.md)**  
-9. **[Changelog](Changelog.md)**  
+*   [Installation](Installation.md)
+*   [Getting Started](Getting-Started.md)
+*   [Quick Start](Quick-Start.md)
+*   [CLI Commands](CLI-Commands.md)
+*   [Python-HTML Integration](Python-HTML-Integration.md)
+*   [Virtual Environments](Virtual-Environments.md)
+*   [Library Reference](Library-Reference.md)
+*   [Troubleshooting](Troubleshooting.md)
+## Key Features
 
----
+*   **Python Backend:** Write all your application logic in Python.
+*   **Web Frontend:** Design beautiful and interactive user interfaces using HTML, CSS, and JavaScript.
+*   **Cross-Platform:** Build applications that run seamlessly on Windows, Linux, and macOS.
+*   **CLI Tools:** Streamlined command-line interface for project creation, virtual environment management, and more.
+*   **DOM Manipulation:** Directly interact with the web page's Document Object Model (DOM) from Python.
+*   **Event Handling:** Easily bind Python functions to frontend events.
+*   **Python-HTML Integration:** Multiple ways to integrate Python with HTML, including inline `<py>` tags and structured `backend/main.py` approach.
 
-**Additional Resources**  
-- Repository: https://github.com/itzmetanjim/py-positron  
-- Official Website / Demo: https://itzmetanjim.github.io/py-positron  
-- Issue Tracker: https://github.com/itzmetanjim/py-positron/issues  
-- Discussion / Community: https://github.com/itzmetanjim/py-positron/discussions  
