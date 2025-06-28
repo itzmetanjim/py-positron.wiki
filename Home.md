@@ -1,44 +1,25 @@
-# WARNING- ALL DOCUMENTATION IS CURRENTLY AI GENERATED PLACEHOLDER SLOP 
-# SOME OF THIS IS OUTDATED AS THE DOCS WAS FOR A PREVIOUS VERSION
-# DO NOT, EVER, EVER DEPEND ON THIS
+# PyPositron Wiki Home
 
-# PyPositron Documentation
-
-Welcome to PyPositron!
-
-PyPositron is a framework for building desktop applications with Python and HTML. This documentation covers everything you need to create, run, and package PyPositron apps, from project structure to advanced API usage.
-
-## Contents
-
-- [Quick Start](#quick-start)
-- [Project Structure](project-structure.md)
-- [CLI Reference](cli.md)
-- [Framework API](framework-api.md)
-- [HTML Integration](html-integration.md)
-- [Virtual Environments](venv.md)
-- [Examples](examples.md)
+Welcome to the official PyPositron documentation! PyPositron is a lightweight, cross-platform desktop app framework that lets you build native applications with HTML/CSS/JavaScript front-ends and Python back-ends, powered by [pywebview](https://github.com/r0x0r/pywebview).
 
 ---
 
-## Quick Start
+## Table of Contents
 
-1. **Install PyPositron** (if not already):
-   ```bash
-   pip install py-positron
-   ```
-
-2. **Create a new project:**
-   ```bash
-   positron create
-   ```
-
-3. **Run your app:**
-   ```bash
-   positron start
-   ```
-
-4. **Edit `backend/main.py` and `frontend/index.html` to build your app!**
+1. **[Getting Started](Getting-Started.md)**  
+2. **[Quick Start](Quick-Start.md)**  
+3. **[Building Your First App](Building-Your-First-App.md)**  
+4. **[CLI Reference](CLI-Reference.md)**  
+5. **[API Reference](API-Reference.md)**  
+6. **[Project Structure](Project-Structure.md)**  
+7. **[Platform Support](Platform-Support.md)**  
+8. **[Contributing](Contributing.md)**  
+9. **[Changelog](Changelog.md)**  
 
 ---
 
-See the sidebar or links above for more in-depth documentation.
+**Additional Resources**  
+- Repository: https://github.com/itzmetanjim/py-positron  
+- Official Website / Demo: https://itzmetanjim.github.io/py-positron  
+- Issue Tracker: https://github.com/itzmetanjim/py-positron/issues  
+- Discussion / Community: https://github.com/itzmetanjim/py-positron/discussions  
