@@ -77,7 +77,7 @@ positron update [<library_name>] [--root_path <project_root_path>]
 
 ### `positron build`
 
-Builds a standalone executable or package for your PyPositron application. This command is experimental and does not work. If you want to build your app, use  [cx_freeze](https://cx-freeze.readthedocs.io/en/stable/installation.html)
+Builds a standalone executable or package for your PyPositron application. This command is experimental and does not work. If you want to build your app, use  [cx_freeze](https://cx-freeze.readthedocs.io/en/stable/installation.html), PyInstaller or another freezing tool.
 
 ### `positron activate`
 
