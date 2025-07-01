@@ -13,7 +13,7 @@ pip install py-positron
 ## Installation on Linux
 In Linux, you usually need a virtual environment to install packages. First, navigate to your desired project directory. Then, use the following commands:
 ```bash
-python -m venv linuxvenv #This may take some time
+python -m venv linuxvenv # This may take some time
 source linuxvenv/bin/activate
 pip install py_positron
 ```
@@ -23,10 +23,12 @@ After that, you need to install either GTK or QT.
 Complete the [previous steps](#Installation on Linux) first.
 Install the dependencies:
 ```bash
-sudo apt install libgirepository-2.0-dev gcc libcairo2-dev pkg-config python3-dev gir1.2-gtk-4.0 # In Debian/Ubuntu
+sudo apt install libgirepository-2.0-dev gcc libcairo2-dev pkg-config python3-dev gir1.2-gtk-4.0
+# In Debian/Ubuntu
 ```
 ```bash
-sudo dnf install gcc gobject-introspection-devel cairo-gobject-devel pkg-config python3-devel gtk4 # In Fedora/CentOS/RHEL
+sudo dnf install gcc gobject-introspection-devel cairo-gobject-devel pkg-config python3-devel gtk4 
+# In Fedora/CentOS/RHEL
 ```
 Then, install the `PyGObject` Python library
 ```bash
