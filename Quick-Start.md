@@ -9,7 +9,7 @@ Install PyPositron using pip:
 ```bash
 pip install py-positron
 ```
-
+In Linux, you may need to do more steps. See [Installation](Installation)
 ## Step 2: Create a New Project
 
 Run the following command to create a new project:
