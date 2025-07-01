@@ -2,26 +2,64 @@
 
 This guide covers various ways to install PyPositron and common installation scenarios.
 
-## Basic Installation
+## Basic Installation on windows
 
-### Using pip (Recommended)
 
 ```bash
 pip install py-positron
 ```
 
-### Using pip with Virtual Environment
 
+## Installation on Linux
+In Linux, you usually need a virtual environment to install packages. First, navigate to your desired project directory. Then, use the following commands:
 ```bash
-python -m venv pypositron-env
-source pypositron-env/bin/activate  # On Windows: pypositron-env\Scripts\activate
-pip install py-positron
+python -m venv linuxvenv #This may take some time
+source linuxvenv/bin/activate
+pip install py_positron
+```
+After that, you need to install either GTK or QT.
+
+### Installation with GTK
+Complete the [previous steps](#Installation on Linux) first.
+Install the dependencies:
+```bash
+sudo apt install libgirepository-2.0-dev gcc libcairo2-dev pkg-config python3-dev gir1.2-gtk-4.0 # In Debian/Ubuntu
+```
+```bash
+sudo dnf install gcc gobject-introspection-devel cairo-gobject-devel pkg-config python3-devel gtk4 # In Fedora/CentOS/RHEL
+```
+Then, install the `PyGObject` Python library
+```bash
+pip install PyGObject
+```
+If you get build errors, make sure you installed all the previous packages correctly.
+If you get break-system-package errors, activate the virtual environment using `source linuxvenv/bin/activate`
+
+Now, you should be able to start your project.
+```bash
+positron start #Or python3 -m positron start
+```
+### Installation with QT
+Complete the [previous steps](#Installation on Linux) first.
+Then, install the python packages `QtPy`, `PyQt5`, `PyQtWebEngine`
+```
+pip install QtPy PyQt5 PyQtWebEngine
+```
+You should be able to start your project now:
+```
+positron start
+```
+> Note: You may see errors like "Couldn't import GTK". These should not affect anything.
+> The error occurs because the library tries using GTK, then QT.
+> Use the `gui` parameter to control which framework is used. Example:
+```python
+positron.openUI("views/index.html",main,...,gui="qt") #Or gui="gtk"
 ```
 
 ## System Requirements
 
 - Python 3.7 or higher
-- Operating System: Windows, Linux, or macOS
+- Operating System: Windows, Linux, or macOS (untested)
 - Internet connection (for downloading dependencies)
 
 ## Dependencies
@@ -29,30 +67,8 @@ pip install py-positron
 PyPositron automatically installs the following dependencies:
 - `pywebview` - For creating desktop applications with web technologies
 - `pathlib2` - For enhanced path handling
-
-## Platform-Specific Notes
-
-### Windows
-- No additional requirements for basic functionality
-- For advanced features, you may need Visual C++ Redistributable
-
-### Linux
-- May require additional packages depending on your distribution:
-  ```bash
-  # Ubuntu/Debian
-  sudo apt-get install python3-tk python3-dev
-  
-  # Fedora/RHEL
-  sudo dnf install python3-tkinter python3-devel
-  ```
-
-### macOS
-- Python 3 from python.org is recommended over system Python
-- Xcode Command Line Tools may be required:
-  ```bash
-  xcode-select --install
-  ```
-
+- `packaging` - For checking package version.
+However, more dependencies may need to be [manually installed in Linux](#Installation in Linux)
 ## Verification
 
 To verify your installation, run:
