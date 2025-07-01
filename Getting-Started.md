@@ -4,7 +4,7 @@ Welcome to PyPositron! This guide will walk you through creating your first proj
 
 ## Step 1: Create the Example Project
 
-To create the example project, follow the instructions in the [Quick Start](Quick-Start.md) guide. If you have already created the example project, you can skip this step.
+To create the example project, follow the instructions in the [Quick Start](Quick-Start) guide. If you have already created the example project, you can skip this step.
 
 ## Step 2: Understand the Example Code
 
@@ -335,8 +335,8 @@ You can now use PyPositron to build more complex applications by adding more fea
 
 ## Next Steps
 
-*   [Library Reference](Library-Reference.md): Learn more about PyPositron's classes and methods.
-*   [Troubleshooting](Troubleshooting.md): Find solutions to common issues.
+*   [Library Reference](Library-Reference): Learn more about PyPositron's classes and methods.
+*   [Troubleshooting](Troubleshooting): Find solutions to common issues.
 *   [Learn HTML, CSS, and JavaScript (Mozilla Developer Network)](https://developer.mozilla.org/en-US/docs/Web): Familiarize yourself with web development basics to enhance your UI.
 *   Extend the code editor with features like syntax highlighting, file reading, a code execution feature and/or terminal, and a project/directory sidebar to select files.
 *   Build an actual app and share it with the community!

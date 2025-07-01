@@ -62,4 +62,4 @@ This will open the UI window defined in your `backend/main.py` file, loading `fr
 
 ## Next Steps
 
-*   [Getting Started](Getting-Started.md): Make an example code editor app.
+*   [Getting Started](Getting-Started): Make an example code editor app.

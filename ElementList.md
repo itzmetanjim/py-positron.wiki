@@ -458,6 +458,6 @@ def highlight_errors(elements, validation_func):
 
 ## Related Classes
 
-- **[Document](Document.md)**: Contains methods that return ElementList objects
-- **[Element](Element.md)**: Individual elements contained in ElementList
-- **[Style](Style.md)**: CSS styling for individual elements
+- **[Document](Document)**: Contains methods that return ElementList objects
+- **[Element](Element)**: Individual elements contained in ElementList
+- **[Style](Style)**: CSS styling for individual elements

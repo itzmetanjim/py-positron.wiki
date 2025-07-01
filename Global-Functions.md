@@ -508,7 +508,7 @@ py_positron.openUI(
 
 ## Related Documentation
 
-- **[PositronWindowWrapper](PositronWindowWrapper.md)**: The object returned by `openUI()`
-- **[Python in HTML](Python-HTML-Integration.md)**: Using `<py>` tags and exposed functions
-- **[Document](Document.md)**: DOM manipulation
-- **[HTMLWindow](HTMLWindow.md)**: Browser window functionality
+- **[PositronWindowWrapper](PositronWindowWrapper)**: The object returned by `openUI()`
+- **[Python in HTML](Python-HTML-Integration)**: Using `<py>` tags and exposed functions
+- **[Document](Document)**: DOM manipulation
+- **[HTMLWindow](HTMLWindow)**: Browser window functionality

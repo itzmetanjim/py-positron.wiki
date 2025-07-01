@@ -401,7 +401,7 @@ When using CSS properties in PyPositron, remember to convert kebab-case to camel
 
 ## Related Resources
 
-- **[Element](Element.md)**: The Element class that provides the `style` property
+- **[Element](Element)**: The Element class that provides the `style` property
 - **[W3Schools CSS Properties](https://www.w3schools.com/cssref/)**: Complete CSS properties reference
 - **[MDN CSS Properties](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Properties_Reference)**: Comprehensive CSS documentation
 - **[CSS Units Guide](https://www.w3schools.com/css/css_units.asp)**: Understanding CSS units

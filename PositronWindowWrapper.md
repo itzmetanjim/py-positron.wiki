@@ -578,7 +578,7 @@ def main(ui):
 
 ## Related Documentation
 
-- **[Document](Document.md)**: DOM manipulation through `ui.document`
-- **[HTMLWindow](HTMLWindow.md)**: Browser functionality through `ui.htmlwindow`
-- **[Internal Classes](Internal-Classes.md)**: PositronContext and ExposedFunctions
-- **[Global Functions](Global-Functions.md)**: The `openUI()` function that creates PositronWindowWrapper
+- **[Document](Document)**: DOM manipulation through `ui.document`
+- **[HTMLWindow](HTMLWindow)**: Browser functionality through `ui.htmlwindow`
+- **[Internal Classes](Internal-Classes)**: PositronContext and ExposedFunctions
+- **[Global Functions](Global-Functions)**: The `openUI()` function that creates PositronWindowWrapper

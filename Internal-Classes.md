@@ -631,6 +631,6 @@ def safe_exposed_function(data):
 
 ## Related Documentation
 
-- **[PositronWindowWrapper](PositronWindowWrapper.md)**: The main interface that provides access to these classes
-- **[Global Functions](Global-Functions.md)**: Functions that create and manage these internal classes
-- **[Python in HTML](Python-HTML-Integration.md)**: How these classes enable Python-HTML integration
+- **[PositronWindowWrapper](PositronWindowWrapper)**: The main interface that provides access to these classes
+- **[Global Functions](Global-Functions)**: Functions that create and manage these internal classes
+- **[Python in HTML](Python-HTML-Integration)**: How these classes enable Python-HTML integration

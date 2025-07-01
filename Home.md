@@ -6,14 +6,14 @@ PyPositron is a powerful framework that allows you to build cross-platform deskt
 
 ## Table of Contents
 
-*   [Installation](Installation.md)
-*   [Quick Start](Quick-Start.md)
-*   [Getting Started](Getting-Started.md)
-*   [CLI Commands](CLI-Commands.md)
-*   [Python-HTML Integration](Python-HTML-Integration.md)
-*   [Virtual Environments](Virtual-Environments.md)
-*   [Library Reference](Library-Reference.md)
-*   [Troubleshooting](Troubleshooting.md)
+*   [Installation](Installation)
+*   [Quick Start](Quick-Start)
+*   [Getting Started](Getting-Started)
+*   [CLI Commands](CLI-Commands)
+*   [Python-HTML Integration](Python-HTML-Integration)
+*   [Virtual Environments](Virtual-Environments)
+*   [Library Reference](Library-Reference)
+*   [Troubleshooting](Troubleshooting)
 ## Key Features
 
 *   **Python Backend:** Write all your application logic in Python.
@@ -24,7 +24,7 @@ PyPositron is a powerful framework that allows you to build cross-platform deskt
 *   **Event Handling:** Easily bind Python functions to frontend events.
 *   **Python-HTML Integration:** Multiple ways to integrate Python with HTML, including inline `<py>` tags and structured `backend/main.py` approach.
 
-**This documentation is AI generated (but manually reviewed). It probably has no errors, but the examples in [Python-HTML Integration](Python-HTML-Integration.md) may not work as expected. If you find any issues, please report them on the repo. You can also help improve the documentation by contributing to the wiki.**
+**This documentation is AI generated (but manually reviewed). It probably has no errors, but the examples in [Python-HTML Integration](Python-HTML-Integration) may not work as expected. If you find any issues, please report them on the repo. You can also help improve the documentation by contributing to the wiki.**
 
 ## Contributing
 **This project is in alpha stage, so expect some changes in the future. If you can, contribute to the repo or wiki.**

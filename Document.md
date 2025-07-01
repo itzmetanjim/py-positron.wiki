@@ -200,7 +200,7 @@ def main(ui):
 
 ## Related Classes
 
-- **[Element](Element.md)**: Individual DOM elements returned by Document methods
-- **[ElementList](ElementList.md)**: Collections of elements returned by methods like `getElementsByClassName`
-- **[Style](Style.md)**: CSS styling for elements
-- **[HTMLWindow](HTMLWindow.md)**: Browser window functionality
+- **[Element](Element)**: Individual DOM elements returned by Document methods
+- **[ElementList](ElementList)**: Collections of elements returned by methods like `getElementsByClassName`
+- **[Style](Style)**: CSS styling for elements
+- **[HTMLWindow](HTMLWindow)**: Browser window functionality

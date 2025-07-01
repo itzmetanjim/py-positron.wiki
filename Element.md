@@ -376,7 +376,7 @@ def main(ui):
 
 ## Related Classes
 
-- **[Document](Document.md)**: The document object that contains elements
-- **[ElementList](ElementList.md)**: Collections of elements returned by query methods
-- **[Style](Style.md)**: CSS styling interface for elements
-- **[HTMLWindow](HTMLWindow.md)**: Browser window functionality
+- **[Document](Document)**: The document object that contains elements
+- **[ElementList](ElementList)**: Collections of elements returned by query methods
+- **[Style](Style)**: CSS styling interface for elements
+- **[HTMLWindow](HTMLWindow)**: Browser window functionality

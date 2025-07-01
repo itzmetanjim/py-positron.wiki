@@ -438,10 +438,10 @@ You can listen for these events on the window object:
 
 ## Related Classes
 
-- **[Console](Console.md)**: Browser console for debugging
+- **[Console](Console)**: Browser console for debugging
 - **[History](Browser-Objects.md#history)**: Browser history navigation
 - **[Location](Browser-Objects.md#location)**: URL and navigation control
 - **[Navigator](Browser-Objects.md#navigator)**: Browser information
 - **[Screen](Browser-Objects.md#screen)**: Screen information
-- **[Document](Document.md)**: Document manipulation
-- **[Element](Element.md)**: Individual DOM elements
+- **[Document](Document)**: Document manipulation
+- **[Element](Element)**: Individual DOM elements

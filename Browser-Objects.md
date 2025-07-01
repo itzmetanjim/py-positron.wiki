@@ -461,6 +461,6 @@ py_positron.openUI(
 
 ## Related Documentation
 
-- **[HTMLWindow](HTMLWindow.md)**: The parent object that contains these browser objects
-- **[Global Functions](Global-Functions.md)**: Main PyPositron functions
-- **[Document](Document.md)**: DOM manipulation
+- **[HTMLWindow](HTMLWindow)**: The parent object that contains these browser objects
+- **[Global Functions](Global-Functions)**: Main PyPositron functions
+- **[Document](Document)**: DOM manipulation

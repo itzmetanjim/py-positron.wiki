@@ -104,4 +104,4 @@ pip install --upgrade pip certifi
 pip install py-positron
 ```
 
-For more installation troubleshooting, see [Troubleshooting](Troubleshooting.md).
+For more installation troubleshooting, see [Troubleshooting](Troubleshooting).

@@ -40,7 +40,7 @@ A wrapper for a PyPositron window with event loop thread and context. This is th
 *   `exposed`: The ExposedFunctions object for interacting with exposed Python functions
 *   `htmlwindow`: The HTMLWindow object providing JavaScript window functionality
 
-For more information: [PositronWindowWrapper](PositronWindowWrapper.md)
+For more information: [PositronWindowWrapper](PositronWindowWrapper)
 
 ## Document
 
@@ -79,7 +79,7 @@ def main(ui):
     button.addEventListener("click", on_click)
 ```
 
-For more information: [Document](Document.md)
+For more information: [Document](Document)
 
 ## Element
 
@@ -120,7 +120,7 @@ def main(ui):
     button.addEventListener("click", handle_click)
 ```
 
-For more information: [Element](Element.md)
+For more information: [Element](Element)
 
 ## Style
 
@@ -144,7 +144,7 @@ element.style.display = "none"
 *   `width`, `height`: Element dimensions
 *   `margin`, `padding`: Spacing
 
-For more information: [Style](Style.md)
+For more information: [Style](Style)
 
 ## ElementList
 
@@ -166,7 +166,7 @@ for button in buttons:
 count = len(buttons)
 ```
 
-For more information: [ElementList](ElementList.md)
+For more information: [ElementList](ElementList)
 
 ## HTMLWindow
 
@@ -190,7 +190,7 @@ def main(ui):
         print(f"Hello, {name}!")
 ```
 
-For more information: [HTMLWindow](HTMLWindow.md)
+For more information: [HTMLWindow](HTMLWindow)
 
 ## Global Functions
 
@@ -217,7 +217,7 @@ py_positron.openUI("index.html", main=main, width=800, height=600, title="My App
 *   `title: str`: Window title (default: "Window")
 *   `functions: list`: List of Python functions to expose to JavaScript
 
-For more information: [Global Functions](Global-Functions.md)
+For more information: [Global Functions](Global-Functions)
 
 ## Python in HTML (`<py>` tags)
 
@@ -245,7 +245,7 @@ button.innerText = "Updated from Python"
 *   `document`: The Document object for DOM manipulation
 *   `exposed`: Access to exposed functions
 
-For more information: [Python in HTML](Python-HTML-Integration.md)
+For more information: [Python in HTML](Python-HTML-Integration)
 
 ## Additional Classes
 
@@ -255,16 +255,16 @@ Browser console for debugging. Available as `ui.htmlwindow.console`.
 
 **Key Methods:** `log()`, `error()`, `warn()`, `clear()`
 
-For more information: [Console](Console.md)
+For more information: [Console](Console)
 
 ### History, Location, Navigator, Screen
 
 Browser information and navigation objects available through `ui.htmlwindow`.
 
-For more information: [Browser Objects](Browser-Objects.md)
+For more information: [Browser Objects](Browser-Objects)
 
 ### PositronContext, ExposedFunctions
 
 Internal classes for managing execution context and exposed functions.
 
-For more information: [Internal Classes](Internal-Classes.md)
+For more information: [Internal Classes](Internal-Classes)
